@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-233532-3251-HerreraFunctionApproximationConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every nonnegative operator-monotone function $f:[0,\\infty)\\to[0,\\infty)$ and every real $c>0$, the approximation error $E_f(c)$ satisfies $E_f(c)\\le f(c)$.",
+          "title": "Herrera’s function-approximation conjecture (Conjecture 1.10)",
+          "value": "Herrera introduced this approximation bound as a sufficient condition for the constant-one commutator inequality in Conjecture 1.9 via Conjecture 5.1."
+        },
+        "zh": {
+          "statement": "对每个在 $[0,\\infty)$ 上非负且算子单调的函数 $f$，以及每个实数 $c>0$，逼近误差 $E_f(c)$ 满足 $E_f(c)\\le f(c)$。",
+          "title": "Herrera 函数逼近猜想（猜想 1.10）",
+          "value": "Herrera 提出这一逼近界，并指出它可经由猜想 5.1 推出猜想 1.9 中常数为 $1$ 的交换子不等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David Herrera"
+        ],
+        "locator": "Introduction, printed and PDF p. 7, Conjecture 1.10. Section 5, p. 16, Eq. (28) defines the approximation error.",
+        "path": "README.md",
+        "prior_credit": "Herrera posed Conjecture 1.10 and gave upper estimates in Section 7. TrureTuring’s fixed Lean declaration refutes the conjecture with $f(x)=x/(1+x)$ and $c=1$. The lower bound is $1153/2304>f(1)=1/2$.",
+        "revision": "af20770807278470bc270d11d27cc629f5bd1cb1",
+        "sha256": "938a293c30a182432afe802b589c7afe4cab777b343575a5861ddcf22e53671e"
+      },
+      "state": "preparing",
+      "target_digest": "4d59ec6645c43693ebaa7611bdbc541e66c02d8a0ee1cb367eb1e962694e1d88"
+    }
+  }
 }
