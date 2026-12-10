@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The premise includes the value at zero and allows it to be zero or strictly positive. No normalization at zero is required in Conjecture 1.10.",
+      "clause": "nonnegative-function",
+      "conclusion": "For each function meeting these two premises, the approximation inequality applies at every positive real parameter.",
+      "definitions": "The total real function represents the source function by its restriction to the closed half-line. Only that restriction appears in the inequality and residual.",
+      "dependencies": "The first premise is ordinary order on the real numbers. Matrix spectra and the residual subtype restrict all other uses of the original function to nonnegative inputs.",
+      "hypotheses": "The target requires nonnegative outputs at nonnegative inputs and next requires operator monotonicity. The values at negative arguments are unrestricted.",
+      "nonvacuity": "The positive constant functions satisfy this premise and the matrix order premise, and the zero constant also belongs to the quantified class.",
+      "quantifiers": "The function is universally quantified before the parameter. Nonnegativity is tested at every real argument greater than or equal to zero.",
+      "scope_and_credit": "Herrera gives the nonnegative operator-monotone hypothesis on page 7. The real-function representation is a choice of the Lean formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singular matrices occur in the order test. The finite spectrum admits continuous functional calculus for every scalar function restricted to it, including a function with a jump at zero on the half-line.",
+      "clause": "operator-monotonicity",
+      "conclusion": "The resulting matrices satisfy cfc f A ≤ cfc f B in the same Löwner order, with the same direction as the definition on page 8.",
+      "definitions": "Section 2 defines order preservation for self-adjoint operators with spectrum in the domain. Positive semidefiniteness is that spectral-domain condition for the closed half-line. The matrix functional calculus evaluates on the finite spectrum.",
+      "dependencies": "The all-size matrix characterization is the Löwner formulation. For the closed endpoint the continuous right-limit extension preserves order by positive shifts. Under spectral calculus lowering its endpoint value subtracts a nonnegative multiple of the kernel projection, which decreases as the positive operator increases.",
+      "hypotheses": "Both matrices are required to be positive semidefinite and ordered as A ≤ B. All sizes enter the test and the full target also requires scalar nonnegativity.",
+      "nonvacuity": "The size-one tests include scalar monotonicity. Constant functions satisfy tests at every size, and the fixed rational witness satisfies them by order reversal of positive inverses.",
+      "quantifiers": "The definition quantifies over every natural matrix size and every pair of complex square matrices of that size. The order implication applies to each positive semidefinite pair.",
+      "scope_and_credit": "Section 2 distinguishes the Hilbert-space definition from matrix monotonicity and gives their interior equivalence in Theorem 2.1. Eq. (14) with t = 1 identifies the refutation witness as operator monotone on the closed half-line.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x = 0 the integrand is one, so the derivative equals the measure mass. An atom at zero and the zero measure are permitted by the stated conditions.",
+      "clause": "fourier-admissibility",
+      "conclusion": "The equality identifies the derivative with the integral of exp(−itx) against that measure, using the Fourier sign on page 12.",
+      "definitions": "ContDiff ℝ 1 expresses continuous differentiability. A Measure ℝ is nonnegative on the usual measurable space, and IsFiniteMeasure makes its total mass finite. The derivative is coerced to the complex numbers for the Fourier identity.",
+      "dependencies": "The integral uses the standard real Borel measurable space and complex integration. The continuous Fourier kernel has absolute value one on reals, so finite measure makes it integrable.",
+      "hypotheses": "The function is defined and continuously differentiable on the whole real line. The representing measure is finite and positive, as required just before Eq. (28).",
+      "nonvacuity": "A constant approximant, including the zero function, is continuously differentiable and has the required Fourier identity with the zero measure.",
+      "quantifiers": "For each real-valued approximant there must be one finite measure whose Fourier transform agrees with the derivative for every real x.",
+      "scope_and_credit": "Herrera specifies the approximants on page 16 and the Fourier convention in Section 3. Eq. (28) uses this full admissible class, including arbitrary additive constants.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both extrema include x = 0. They are a supremum and infimum, so the definition allows limits at infinity and does not require attainment.",
+      "clause": "oscillation-cost",
+      "conclusion": "The extrema appear as supremum minus infimum, with the positive sign on the derivative term, exactly as in Eq. (28).",
+      "definitions": "Set.Ici 0 is the closed real half-line. The two extremal terms form the oscillation of f minus g, and the final term is c times the ordinary derivative of g at zero.",
+      "dependencies": "Indexed supremum and infimum in the reals agree with the corresponding bounds of the residual range when it is bounded in the required directions.",
+      "hypotheses": "The real cost is used in the target only for admissible approximants whose residual range is bounded above and below. The parameter is positive in the conjecture.",
+      "nonvacuity": "The half-line contains zero. For bounded residuals this makes the oscillation nonnegative, and the derivative penalty is also nonnegative by the positive-measure identity.",
+      "quantifiers": "For a given f, g and c, each extremal term ranges over all nonnegative real arguments. The outer infimum varies the approximant.",
+      "scope_and_credit": "Herrera’s Eq. (28) defines the cost by the residual oscillation and derivative at zero. The real cost definition implements its finite values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An unbounded residual in either direction gives infinite cost. A nonempty finite-cost set can have an unattained real infimum, which still has the usual order meaning.",
+      "clause": "finite-cost-infimum",
+      "conclusion": "When there is a finite cost, deleting positive infinite terms preserves the infimum. If the finite-cost set is empty, the extended infimum is positive infinity and cannot be bounded by the finite real value f(c).",
+      "definitions": "Since the residual takes a finite value at x = 0, one-sided or two-sided unboundedness gives positive infinite oscillation. The finiteCosts set collects precisely the finite values of the expression.",
+      "dependencies": "The oscillation and the derivative penalty are both nonnegative for a positive parameter, so every finite-cost set here is bounded below by zero.",
+      "hypotheses": "The bounding predicates restrict the member approximants of the finite-cost set. Their existence is included in the conclusion for each f and positive c.",
+      "nonvacuity": "The explicit Nonempty assertion prevents the real empty-set infimum convention from satisfying the intended bound. The witness f(x) = x/(1+x) has finite cost with the zero approximant.",
+      "quantifiers": "A real number is a finite cost when there exists an admissible approximant with a two-sided bounded residual and that exact cost.",
+      "scope_and_credit": "Eq. (28) takes an infimum over admissible approximants. The finite-cost set and nonemptiness condition implement the source’s finite upper-bound assertion with the Lean reals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conjecture ranges over c > 0 and does not ask for a claim at c = 0. A finite zero infimum and equality with f(c) are allowed.",
+      "clause": "constant-one-inequality",
+      "conclusion": "The target asserts the upper inequality with constant one and finite-cost existence. There is no requirement to choose a minimizing approximant.",
+      "definitions": "The target uses the real infimum of the finite costs for that f and c. The right side is the value of the original function at that same parameter.",
+      "dependencies": "The upper-bound conjunct matches the pinned upstream claim after unfolding the definitions. The reviewed Solution.lean selects that conjunct and applies the upstream negation.",
+      "hypotheses": "The strict inequality 0 < c matches the printed conjecture. The target uses the full nonnegative operator-monotone function class.",
+      "nonvacuity": "The registered positive assertion has the rational counterexample at c = 1 with a nonempty finite-cost set and a strict gap above f(1).",
+      "quantifiers": "The target covers every positive real parameter for each function satisfying the nonnegativity and operator-order premises.",
+      "scope_and_credit": "Herrera’s Conjecture 1.10 is the sole claim here. The TrureTuring result is a later refutation and page 16 establishes the forward implication to Conjectures 5.1 and 1.9.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1f9fb2fc0de16e4ef9f85854f908bafe8b3092562ac21f75ea65d19844d16867",
+  "repository": "lean4human/L4H-20261209-233532-3251-HerreraFunctionApproximationConjecture",
+  "reviewer_operation": "site-review-fhHXpC3tWmc94wpEJg1pKu7yNr6JkNUo0Fr3_8ppWo8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the frozen README with the complete assertion on page 7 of Herrera’s arXiv:2311.17448v1 and the defining material on pages 8–9, 12 and 16. The clauses cover the quantified functions and nonnegativity, the order condition, the admissible approximants, both oscillation extrema, the derivative penalty, the outer infimum and the positive parameter with constant-one inequality. Nonemptiness and lower-boundedness explain the real infimum representation. Section 5 expressly distinguishes the broader commutator-Lipschitz approximation problem, and the fixed later refutation applies to this target’s upper-bound conjunct.",
+  "source_digest": "938a293c30a182432afe802b589c7afe4cab777b343575a5861ddcf22e53671e",
+  "target_id": "proposition"
+}

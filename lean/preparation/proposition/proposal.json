@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every nonnegative operator-monotone function $f:[0,\\infty)\\to[0,\\infty)$",
+      "id": "nonnegative-function",
+      "lean_fragment": "  ∀ f : ℝ → ℝ,\n    (∀ x, 0 ≤ x → 0 ≤ f x) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Operator monotonicity is expressed in the Löwner order for positive semidefinite complex matrices of every finite size.",
+      "id": "operator-monotonicity",
+      "lean_fragment": "def HerreraFunctionApproximation.OperatorMonotoneOn (f : ℝ → ℝ) : Prop :=\n  ∀ (n : ℕ) (A B : Matrix (Fin n) (Fin n) ℂ),\n    A.PosSemidef → B.PosSemidef → A ≤ B → cfc f A ≤ cfc f B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A real-valued $g\\in C^1(\\mathbb R)$ is admissible if there is a finite positive Borel measure $\\mu$ on $\\mathbb R$ with\n$$g'(x)=\\int_{\\mathbb R} e^{-itx}\\,d\\mu(t)\\qquad (x\\in\\mathbb R).$$",
+      "id": "fourier-admissibility",
+      "lean_fragment": "def HerreraFunctionApproximation.IsAdmissible (g : ℝ → ℝ) : Prop :=\n  ContDiff ℝ 1 g ∧ ∃ μ : Measure ℝ, IsFiniteMeasure μ ∧\n    ∀ x : ℝ, ((deriv g x : ℝ) : ℂ) =\n      ∫ t, Complex.exp (-(↑t * ↑x) * Complex.I) ∂μ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$E_f(c)=\\inf_{g\\,\\mathrm{admissible}}\n\\left(\\sup_{x\\ge 0}(f(x)-g(x))-\\inf_{x\\ge 0}(f(x)-g(x))+c\\,g'(0)\\right).$$",
+      "id": "oscillation-cost",
+      "lean_fragment": "noncomputable def HerreraFunctionApproximation.cost (f g : ℝ → ℝ) (c : ℝ) : ℝ :=\n  (⨆ x : Set.Ici (0 : ℝ), f x - g x) -\n    (⨅ x : Set.Ici (0 : ℝ), f x - g x) + c * deriv g 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An unbounded residual $f-g$ contributes infinite cost. The Lean inequality uses the real infimum of the finite costs and requires at least one finite cost.",
+      "id": "finite-cost-infimum",
+      "lean_fragment": "noncomputable def HerreraFunctionApproximation.finiteCosts (f : ℝ → ℝ) (c : ℝ) : Set ℝ :=\n  {J | ∃ g, HerreraFunctionApproximation.IsAdmissible g ∧\n    BddAbove (Set.range fun x : Set.Ici (0 : ℝ) => f x - g x) ∧\n    BddBelow (Set.range fun x : Set.Ici (0 : ℝ) => f x - g x) ∧\n    J = HerreraFunctionApproximation.cost f g c}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and every real $c>0$, the approximation error $E_f(c)$ satisfies $E_f(c)\\le f(c)$.",
+      "id": "constant-one-inequality",
+      "lean_fragment": "    ∀ c : ℝ, 0 < c →\n      (HerreraFunctionApproximation.finiteCosts f c).Nonempty ∧\n      sInf (HerreraFunctionApproximation.finiteCosts f c) ≤ f c",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-af20770807278470bc270d11d27cc629f5bd1cb1",
+  "reading": {
+    "en": {
+      "contribution": "The target defines admissibility and the oscillation cost, states all finite-dimensional Löwner order tests and expresses the proposed bound by a nonempty set of finite costs and its real infimum.",
+      "credit": "David Herrera posed Conjecture 1.10 in arXiv:2311.17448v1 (2023) and developed the approximation approach. The fixed TrureTuring declaration supplies the later refutation for the rational example with parameter one.",
+      "motivation": "Herrera uses a positive Fourier measure for the derivative of an approximant to control its commutator Lipschitz seminorm. The resulting scalar approximation inequality is sufficient for Conjecture 5.1 and thus for the constant-one commutator estimate in Conjecture 1.9.",
+      "statement": "For every nonnegative operator-monotone function $f:[0,\\infty)\\to[0,\\infty)$ and every real $c>0$, the approximation error $E_f(c)$ satisfies $E_f(c)\\le f(c)$.",
+      "title": "Herrera’s function-approximation conjecture (Conjecture 1.10)"
+    },
+    "zh": {
+      "contribution": "Lean 定义允许的逼近函数和振幅代价，以所有有限阶复矩阵的 Löwner 序表述算子单调性，用有限代价集合的非空性和实数下确界表达有限上界。",
+      "credit": "David Herrera 在 2023 年的 arXiv:2311.17448v1 提出猜想 1.10 并发展逼近方法。TrureTuring 的固定声明以参数为一的有理函数实例给出后续否证。",
+      "motivation": "Herrera 用逼近函数导数的正测度傅里叶表示控制交换子 Lipschitz 半范数。相应的标量逼近界蕴含猜想 5.1，进而可推出猜想 1.9 的常数一交换子估计。",
+      "statement": "对每个在 $[0,\\infty)$ 上非负且算子单调的函数 $f$，以及每个实数 $c>0$，逼近误差 $E_f(c)$ 满足 $E_f(c)\\le f(c)$。",
+      "title": "Herrera 函数逼近猜想（猜想 1.10）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-233532-3251-HerreraFunctionApproximationConjecture",
+  "review_scope": {
+    "boundary_cases": "The residual and nonnegativity tests include zero, the parameter excludes zero, and singular positive semidefinite matrices participate in the order test. A zero measure is admissible and empty finite costs are excluded by the conclusion.",
+    "correspondence": {
+      "conclusion": "The conclusion asserts existence of a finite cost and that the infimum of all finite costs is at most the value of the given function at the parameter. Together these express the finite upper bound of the source.",
+      "correspondence": "A residual unbounded above or below has extended cost positive infinity because the residual has a finite value at zero. Finite costs are bounded below by zero since their oscillation and derivative penalty are nonnegative. A finite upper bound for the extended infimum is therefore equivalent to nonemptiness of the finite costs and the corresponding real infimum bound.",
+      "definitions": "Page 16, Eq. (28) and its preceding sentence specify the real C¹ approximants, positive-measure Fourier derivative and oscillation cost. Page 12 gives the negative-exponent Fourier convention. Sections 2 and 5 fix the order and residual domains.",
+      "hypotheses": "The target has exactly nonnegativity at nonnegative inputs and operator monotonicity as hypotheses on the real function. The real parameter has the strict positivity hypothesis. The C¹ and measure conditions restrict each approximant.",
+      "reviewer": "site-review-fhHXpC3tWmc94wpEJg1pKu7yNr6JkNUo0Fr3_8ppWo8",
+      "scope": "This target fixes the positive assertion of Conjecture 1.10. The positive Fourier derivative condition comes from Eq. (28). Page 16 places this assertion upstream of the commutator Lipschitz approximation conjecture and the commutator norm conjecture.",
+      "source_statement": "Conjecture 1.10 on printed and PDF page 7 asserts the constant-one upper bound for every nonnegative operator-monotone function on the closed half-line and every positive real parameter."
+    },
+    "dependencies": "The frozen statement uses Mathlib measure integration, differentiability, continuous matrix functional calculus and conditionally complete real infima. The separate proof adapter invokes the fixed TrureTuring refutation.",
+    "domains": "The original function is evaluated on the closed half-line, the approximant and its measuring variable range over the real line, and the Fourier equality is complex-valued. The finite matrix order tests use positive semidefinite complex matrices of every size.",
+    "nonvacuity": "Constant nonnegative functions satisfy the hypotheses and admit zero cost with a constant approximant. The fixed refutation also uses a nonnegative operator-monotone function with bounded residual for the zero approximant.",
+    "preparer": "site-publication-af20770807278470bc270d11d27cc629f5bd1cb1",
+    "reviewer": "site-review-fhHXpC3tWmc94wpEJg1pKu7yNr6JkNUo0Fr3_8ppWo8",
+    "source_sha256": "938a293c30a182432afe802b589c7afe4cab777b343575a5861ddcf22e53671e",
+    "target_digest": "4d59ec6645c43693ebaa7611bdbc541e66c02d8a0ee1cb367eb1e962694e1d88"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David Herrera"
+    ],
+    "locator": "Introduction, printed and PDF p. 7, Conjecture 1.10. Section 5, p. 16, Eq. (28) defines the approximation error.",
+    "path": "README.md",
+    "prior_credit": "Herrera posed Conjecture 1.10 and gave upper estimates in Section 7. TrureTuring’s fixed Lean declaration refutes the conjecture with $f(x)=x/(1+x)$ and $c=1$. The lower bound is $1153/2304>f(1)=1/2$.",
+    "revision": "af20770807278470bc270d11d27cc629f5bd1cb1",
+    "sha256": "938a293c30a182432afe802b589c7afe4cab777b343575a5861ddcf22e53671e"
+  },
+  "source_digest": "938a293c30a182432afe802b589c7afe4cab777b343575a5861ddcf22e53671e",
+  "sources": {
+    "README.md": {
+      "sha256": "938a293c30a182432afe802b589c7afe4cab777b343575a5861ddcf22e53671e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.RootsExtrema\nimport Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order\nimport Mathlib.Analysis.Matrix.Order\n\nopen scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder\nopen MeasureTheory\n\ndef HerreraFunctionApproximation.IsAdmissible (g : ℝ → ℝ) : Prop :=\n  ContDiff ℝ 1 g ∧ ∃ μ : Measure ℝ, IsFiniteMeasure μ ∧\n    ∀ x : ℝ, ((deriv g x : ℝ) : ℂ) =\n      ∫ t, Complex.exp (-(↑t * ↑x) * Complex.I) ∂μ\n\nnoncomputable def HerreraFunctionApproximation.cost (f g : ℝ → ℝ) (c : ℝ) : ℝ :=\n  (⨆ x : Set.Ici (0 : ℝ), f x - g x) -\n    (⨅ x : Set.Ici (0 : ℝ), f x - g x) + c * deriv g 0\n\nnoncomputable def HerreraFunctionApproximation.finiteCosts (f : ℝ → ℝ) (c : ℝ) : Set ℝ :=\n  {J | ∃ g, HerreraFunctionApproximation.IsAdmissible g ∧\n    BddAbove (Set.range fun x : Set.Ici (0 : ℝ) => f x - g x) ∧\n    BddBelow (Set.range fun x : Set.Ici (0 : ℝ) => f x - g x) ∧\n    J = HerreraFunctionApproximation.cost f g c}\n\ndef HerreraFunctionApproximation.OperatorMonotoneOn (f : ℝ → ℝ) : Prop :=\n  ∀ (n : ℕ) (A B : Matrix (Fin n) (Fin n) ℂ),\n    A.PosSemidef → B.PosSemidef → A ≤ B → cfc f A ≤ cfc f B\n\n/-- Herrera's Conjecture 1.10 with the error from Eq. (28).\nExistence of a finite cost makes the real infimum express the finite upper bound. -/\ndef wishpool_target_prop : Prop :=\n  ∀ f : ℝ → ℝ,\n    (∀ x, 0 ≤ x → 0 ≤ f x) →\n    HerreraFunctionApproximation.OperatorMonotoneOn f →\n    ∀ c : ℝ, 0 < c →\n      (HerreraFunctionApproximation.finiteCosts f c).Nonempty ∧\n      sInf (HerreraFunctionApproximation.finiteCosts f c) ≤ f c\n",
+    "state": "preparing",
+    "target_digest": "4d59ec6645c43693ebaa7611bdbc541e66c02d8a0ee1cb367eb1e962694e1d88"
+  },
+  "target_id": "proposition"
+}
