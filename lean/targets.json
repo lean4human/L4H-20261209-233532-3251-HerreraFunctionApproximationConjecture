@@ -24,6 +24,30 @@
           "value": "Herrera 提出这一逼近界，并指出它可经由猜想 5.1 推出猜想 1.9 中常数为 $1$ 的交换子不等式。"
         }
       },
+      "review": {
+        "boundary_cases": "The residual and nonnegativity tests include zero, the parameter excludes zero, and singular positive semidefinite matrices participate in the order test. A zero measure is admissible and empty finite costs are excluded by the conclusion.",
+        "correspondence": {
+          "conclusion": "The conclusion asserts existence of a finite cost and that the infimum of all finite costs is at most the value of the given function at the parameter. Together these express the finite upper bound of the source.",
+          "correspondence": "A residual unbounded above or below has extended cost positive infinity because the residual has a finite value at zero. Finite costs are bounded below by zero since their oscillation and derivative penalty are nonnegative. A finite upper bound for the extended infimum is therefore equivalent to nonemptiness of the finite costs and the corresponding real infimum bound.",
+          "definitions": "Page 16, Eq. (28) and its preceding sentence specify the real C¹ approximants, positive-measure Fourier derivative and oscillation cost. Page 12 gives the negative-exponent Fourier convention. Sections 2 and 5 fix the order and residual domains.",
+          "hypotheses": "The target has exactly nonnegativity at nonnegative inputs and operator monotonicity as hypotheses on the real function. The real parameter has the strict positivity hypothesis. The C¹ and measure conditions restrict each approximant.",
+          "reviewer": "site-review-fhHXpC3tWmc94wpEJg1pKu7yNr6JkNUo0Fr3_8ppWo8",
+          "scope": "This target fixes the positive assertion of Conjecture 1.10. The positive Fourier derivative condition comes from Eq. (28). Page 16 places this assertion upstream of the commutator Lipschitz approximation conjecture and the commutator norm conjecture.",
+          "source_statement": "Conjecture 1.10 on printed and PDF page 7 asserts the constant-one upper bound for every nonnegative operator-monotone function on the closed half-line and every positive real parameter."
+        },
+        "dependencies": "The frozen statement uses Mathlib measure integration, differentiability, continuous matrix functional calculus and conditionally complete real infima. The separate proof adapter invokes the fixed TrureTuring refutation.",
+        "domains": "The original function is evaluated on the closed half-line, the approximant and its measuring variable range over the real line, and the Fourier equality is complex-valued. The finite matrix order tests use positive semidefinite complex matrices of every size.",
+        "evidence": {
+          "audit_sha256": "e6b5286272baf22cff35a5d660d4f153a1d7be05a09fc0fa6ed2507d7f50a583",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1f9fb2fc0de16e4ef9f85854f908bafe8b3092562ac21f75ea65d19844d16867"
+        },
+        "nonvacuity": "Constant nonnegative functions satisfy the hypotheses and admit zero cost with a constant approximant. The fixed refutation also uses a nonnegative operator-monotone function with bounded residual for the zero approximant.",
+        "preparer": "site-publication-af20770807278470bc270d11d27cc629f5bd1cb1",
+        "reviewer": "site-review-fhHXpC3tWmc94wpEJg1pKu7yNr6JkNUo0Fr3_8ppWo8",
+        "source_sha256": "938a293c30a182432afe802b589c7afe4cab777b343575a5861ddcf22e53671e",
+        "target_digest": "4d59ec6645c43693ebaa7611bdbc541e66c02d8a0ee1cb367eb1e962694e1d88"
+      },
       "source": {
         "authors": [
           "David Herrera"
@@ -34,7 +58,7 @@
         "revision": "af20770807278470bc270d11d27cc629f5bd1cb1",
         "sha256": "938a293c30a182432afe802b589c7afe4cab777b343575a5861ddcf22e53671e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4d59ec6645c43693ebaa7611bdbc541e66c02d8a0ee1cb367eb1e962694e1d88"
     }
   }
